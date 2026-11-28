@@ -1,0 +1,10 @@
+.venv
+frontend/node_modules
+frontend/dist
+.git
+.env
+tmp
+*.db
+data/raw
+data/qdrant
+__pycache__
