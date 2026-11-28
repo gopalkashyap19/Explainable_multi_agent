@@ -20,6 +20,7 @@ def emit(user, event_type, device_id='normal-device', ip_address='192.0.2.10', a
                      'ip_address':ip_address, 'amount':float(amount) if amount is not None else None,
                      'transaction_id':str(transaction_id) if transaction_id else None, 'features':features}
     event.save(update_fields=['payload'])
+    transaction.on_commit(lambda: deliver_pending(limit=25))
     return event
 
 def deliver_pending(limit=100):
