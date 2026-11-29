@@ -41,7 +41,7 @@ services:
     volumes:
       - generated_data:/app/data/generated
       - research_results:/app/research/results
-    ports: ["127.0.0.1:8000:8000"]
+    ports: ["8000:8000"]
     depends_on:
       postgres: {condition: service_healthy}
       qdrant: {condition: service_healthy}

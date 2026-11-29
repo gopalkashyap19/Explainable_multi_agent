@@ -21,12 +21,12 @@ services:
       FINPAY_DATABASE_URL: postgresql://finpay:${POSTGRES_PASSWORD}@finpay-postgres:5432/finpay_customers
       DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Set DJANGO_SECRET_KEY}
       JWT_SIGNING_KEY: ${JWT_SIGNING_KEY:?Set JWT_SIGNING_KEY}
-      DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1,finpay-django
+      DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1,finpay-django,*
       DEMO_MODE: "true"
       FINPAY_SENTINEL_URL: http://backend:8000
       FINPAY_SENTINEL_SERVICE_TOKEN: ${FINPAY_SENTINEL_SERVICE_TOKEN:?Set event service secret}
       SENTINEL_FINPAY_SERVICE_TOKEN: ${SENTINEL_FINPAY_SERVICE_TOKEN:?Set action service secret}
-    ports: ["127.0.0.1:8001:8001"]
+    ports: ["8001:8001"]
     depends_on:
       finpay-postgres: {condition: service_healthy}
   finpay-event-worker:
